@@ -7,6 +7,8 @@
 </head>
 <body>
     <?php
+        require_once 'Review.php';
+        
         $local = "localhost";
         $user = "book_review_user_24092025";
         $pass = "password";
@@ -20,12 +22,16 @@
 
         $stmt = $conn->prepare("INSERT INTO book_review(full_name, book_title, review_text, rating) VALUES(?,?,?,?)");
         $stmt->bind_param("ssss", $full,$title,$review,$rating);
-        
+
+
         $full = $_POST['first'] . " " . $_POST['last'];
         $title = $_POST['book_title'];
         $review = $_POST['review_text'];
         $rating = $_POST['rating'];
+        $rev = new Review($full, $title, $review, $rating);
         $stmt->execute();
+
+        var_dump($rev);
 
         echo "Succesfully Added!!";
 
